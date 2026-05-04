@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Pack UY - Fútbol Argentino</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #020c0c;
+    min-height: 100vh;
+    font-family: 'Rajdhani', sans-serif;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* BG Grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* BG Logo */
+  .bg-logo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85vw;
+    max-width: 500px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 0 50px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #00e5ff22;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #020c0cee;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  }
+  .back-btn {
+    font-size: 22px;
+    color: #00e5ff;
+    text-decoration: none;
+    padding: 4px 8px;
+  }
+  .header-center { flex: 1; text-align: center; }
+  .header-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #00e5ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #00e5ffaa;
+  }
+  .header-sub {
+    font-size: 10px;
+    color: #00e5ff55;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+
+  /* TITLE SECTION */
+  .title-section {
+    text-align: center;
+    padding: 28px 20px 20px;
+    position: relative;
+  }
+  .title-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00e5ff44, transparent);
+  }
+  .main-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px #00e5ff44;
+    line-height: 1.3;
+  }
+  .sub-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #00e5ff;
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px #00e5ffaa;
+    margin-top: 6px;
+  }
+
+  /* BRACKET */
+  .bracket-container {
+    padding: 10px 12px;
+    overflow-x: auto;
+  }
+
+  .bracket {
+    display: flex;
+    gap: 0;
+    min-width: 580px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ROUNDS */
+  .round {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .round-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    color: #00e5ff88;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 10px;
+    padding: 4px 8px;
+    border: 1px solid #00e5ff22;
+    border-radius: 4px;
+  }
+
+  /* MATCH CARD */
+  .match {
+    background: linear-gradient(135deg, #0a1f1f, #061414);
+    border: 1px solid #00e5ff33;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 6px 0;
+    width: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+  .match::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff44, transparent);
+  }
+
+  .team {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+  }
+  .team:first-child {
+    border-bottom: 1px solid #00e5ff15;
+    padding-bottom: 8px;
+    margin-bottom: 3px;
+  }
+
+  .team-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    border: 1px solid #00e5ff22;
+  }
+
+  .team-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c8f0ff;
+    flex: 1;
+  }
+
+  .vs-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 8px;
+    color: #00e5ff66;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 2px 0;
+  }
+
+  /* CONNECTOR LINES */
+  .connector {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    position: relative;
+  }
+
+  .line-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .h-line {
+    width: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, #00e5ff44, #00e5ff22);
+  }
+
+  .v-line-top {
+    width: 2px;
+    background: linear-gradient(180deg, #00e5ff44, #00e5ff22);
+    align-self: flex-end;
+  }
+
+  /* SEMI ROUND */
+  .semi-match {
+    background: linear-gradient(135deg, #0d2828, #081a1a);
+    border: 1px solid #00e5ff55;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 6px 0;
+    width: 160px;
+    position: relative;
+    box-shadow: 0 0 12px #00e5ff18;
+  }
+  .semi-match::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff88, transparent);
+  }
+
+  /* CHAMPION */
+  .champion-box {
+    background: linear-gradient(135deg, #1a1000, #0d0800);
+    border: 2px solid #ffc20066;
+    border-radius: 12px;
+    padding: 16px 14px;
+    width: 140px;
+    text-align: center;
+    box-shadow: 0 0 20px #ffc20022;
+    position: relative;
+  }
+  .champion-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffc200, transparent);
+    border-radius: 12px 12px 0 0;
+  }
+  .champion-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    color: #ffc200;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .trophy { font-size: 28px; display: block; margin-bottom: 6px; }
+  .champion-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    color: #ffc20088;
+    letter-spacing: 1px;
+  }
+
+  /* BRACKET LAYOUT */
+  .bracket-left { display: flex; align-items: center; }
+  .bracket-right { display: flex; align-items: center; flex-direction: row-reverse; }
+  .bracket-middle { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+  .left-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .right-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Full bracket layout */
+  .full-bracket {
+    display: grid;
+    grid-template-columns: 170px 40px 170px 40px 150px 40px 170px 40px 170px;
+    align-items: center;
+    gap: 0;
+    padding: 10px 0;
+    min-width: 800px;
+  }
+
+  /* Simple linear bracket for mobile */
+  .mobile-bracket {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 12px;
+  }
+
+  .round-section {
+    margin-bottom: 20px;
+  }
+
+  .round-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    color: #00e5ff;
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #00e5ff33;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    background: #00e5ff0a;
+    text-shadow: 0 0 8px #00e5ffaa;
+  }
+
+  .matches-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .matches-grid { grid-template-columns: 1fr; }
+  }
+
+  .match-card {
+    background: linear-gradient(135deg, #0a1f1f, #061414);
+    border: 1px solid #00e5ff33;
+    border-radius: 10px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .match-card:active {
+    border-color: #00e5ff66;
+    box-shadow: 0 0 14px #00e5ff18;
+  }
+  .match-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff55, transparent);
+  }
+
+  .match-card.semifinal {
+    border-color: #00e5ff55;
+    background: linear-gradient(135deg, #0d2828, #081a1a);
+    box-shadow: 0 0 10px #00e5ff14;
+  }
+  .match-card.semifinal::before {
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  }
+
+  .match-card.final {
+    border-color: #ffc20066;
+    background: linear-gradient(135deg, #1a1000, #0d0800);
+    box-shadow: 0 0 16px #ffc20022;
+  }
+  .match-card.final::before {
+    background: linear-gradient(90deg, transparent, #ffc200, transparent);
+  }
+
+  .team-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+  }
+  .team-row + .team-row {
+    border-top: 1px solid #00e5ff15;
+    margin-top: 4px;
+    padding-top: 8px;
+  }
+
+  .team-emoji {
+    font-size: 20px;
+    width: 30px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .team-info { flex: 1; }
+  .team-nm {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #c8f0ff;
+  }
+
+  .vs-divider {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    color: #00e5ff55;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  .match-num {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 8px;
+    color: #00e5ff44;
+  }
+
+  /* Champion section */
+  .champion-section {
+    text-align: center;
+    padding: 20px;
+    margin: 10px 12px;
+    background: linear-gradient(135deg, #1a1000, #0d0800);
+    border: 2px solid #ffc20044;
+    border-radius: 14px;
+    box-shadow: 0 0 24px #ffc20018;
+    position: relative;
+  }
+  .champion-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffc200, transparent);
+    border-radius: 14px 14px 0 0;
+  }
+  .champ-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    color: #ffc200;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .trophy-big { font-size: 44px; display: block; margin-bottom: 6px; }
+  .champ-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    color: #ffc20088;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- BG Logo -->
+<svg class="bg-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="wg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="195" fill="none" stroke="#00e5ff" stroke-width="3"/>
+  <circle cx="200" cy="200" r="185" fill="none" stroke="#00e5ff" stroke-width="1" stroke-dasharray="4 12"/>
+  <path d="M200,55 L330,95 L330,195 Q330,290 200,345 Q70,290 70,195 L70,95 Z" fill="#0a2040" stroke="url(#wg)" stroke-width="4"/>
+  <path d="M200,68 L318,104 L318,193 Q318,279 200,330 Q82,279 82,193 L82,104 Z" fill="none" stroke="#00e5ff" stroke-width="2"/>
+  <circle cx="200" cy="148" r="48" fill="white" opacity="0.9"/>
+  <polygon points="200,128 212,137 208,151 192,151 188,137" fill="#111" opacity="0.85"/>
+  <polygon points="200,128 212,137 225,130 225,115 213,108" fill="#111" opacity="0.75"/>
+  <polygon points="200,128 188,137 175,130 175,115 187,108" fill="#111" opacity="0.75"/>
+  <polygon points="208,151 192,151 184,162 191,172 209,172 216,162" fill="#111" opacity="0.75"/>
+  <text x="200" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="900" letter-spacing="5" fill="#ffc200">PREMIUM</text>
+  <text x="200" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="900" letter-spacing="8" fill="#00e5ff">PACK</text>
+  <path d="M88,285 L312,285 L305,302 L312,318 L88,318 L95,302 Z" fill="#ffc200"/>
+  <text x="200" y="308" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="900" letter-spacing="8" fill="#0a1628">URUGUAY</text>
+</svg>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <a href="menu.html" class="back-btn">←</a>
+    <div class="header-center">
+      <div class="header-brand">PREMIUM PACK UY</div>
+      <div class="header-sub">FÚTBOL ARGENTINO</div>
+    </div>
+    <span style="font-size:20px">🇦🇷</span>
+  </div>
+
+  <!-- Title -->
+  <div class="title-section">
+    <div class="main-title">ASÍ ESTÁN LOS CRUCES</div>
+    <div class="sub-title">⚽ APERTURA 2026 ⚽</div>
+  </div>
+
+  <!-- CUARTOS DE FINAL -->
+  <div class="mobile-bracket">
+
+    <div class="round-section">
+      <div class="round-label">🏆 CUARTOS DE FINAL</div>
+      <div class="matches-grid">
+
+        <!-- Partido 1 -->
+        <div class="match-card">
+          <span class="match-num">#1</span>
+          <div class="team-row">
+            <div class="team-emoji">🔴</div>
+            <div class="team-info"><div class="team-nm">Est. La Plata</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">Racing</div></div>
+          </div>
+        </div>
+
+        <!-- Partido 2 -->
+        <div class="match-card">
+          <span class="match-num">#2</span>
+          <div class="team-row">
+            <div class="team-emoji">🟡</div>
+            <div class="team-info"><div class="team-nm">Rosario Central</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔴</div>
+            <div class="team-info"><div class="team-nm">Independiente</div></div>
+          </div>
+        </div>
+
+        <!-- Partido 3 -->
+        <div class="match-card">
+          <span class="match-num">#3</span>
+          <div class="team-row">
+            <div class="team-emoji">🔴</div>
+            <div class="team-info"><div class="team-nm">River Plate</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">San Lorenzo</div></div>
+          </div>
+        </div>
+
+        <!-- Partido 4 -->
+        <div class="match-card">
+          <span class="match-num">#4</span>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">Vélez</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">Gimnasia LP</div></div>
+          </div>
+        </div>
+
+        <!-- Partido 5 -->
+        <div class="match-card">
+          <span class="match-num">#5</span>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">Argentinos Jrs</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔴</div>
+            <div class="team-info"><div class="team-nm">Unión</div></div>
+          </div>
+        </div>
+
+        <!-- Partido 6 -->
+        <div class="match-card">
+          <span class="match-num">#6</span>
+          <div class="team-row">
+            <div class="team-emoji">⚫</div>
+            <div class="team-info"><div class="team-nm">Talleres</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">Belgrano</div></div>
+          </div>
+        </div>
+
+        <!-- Partido 7 -->
+        <div class="match-card">
+          <span class="match-num">#7</span>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">Boca Juniors</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔴</div>
+            <div class="team-info"><div class="team-nm">Huracán</div></div>
+          </div>
+        </div>
+
+        <!-- Partido 8 -->
+        <div class="match-card">
+          <span class="match-num">#8</span>
+          <div class="team-row">
+            <div class="team-emoji">🔵</div>
+            <div class="team-info"><div class="team-nm">Argentinos Jrs</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">🔴</div>
+            <div class="team-info"><div class="team-nm">Independiente</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEMIFINALES -->
+    <div class="round-section">
+      <div class="round-label">⚡ SEMIFINALES</div>
+      <div class="matches-grid">
+
+        <div class="match-card semifinal">
+          <span class="match-num">S1</span>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #1</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #2</div></div>
+          </div>
+        </div>
+
+        <div class="match-card semifinal">
+          <span class="match-num">S2</span>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #3</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #4</div></div>
+          </div>
+        </div>
+
+        <div class="match-card semifinal">
+          <span class="match-num">S3</span>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #5</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #6</div></div>
+          </div>
+        </div>
+
+        <div class="match-card semifinal">
+          <span class="match-num">S4</span>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #7</div></div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="team-row">
+            <div class="team-emoji">❓</div>
+            <div class="team-info"><div class="team-nm">Ganador #8</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FINAL -->
+    <div class="round-section">
+      <div class="round-label" style="border-color:#ffc20044; color:#ffc200; background:#ffc2000a;">🏆 GRAN FINAL</div>
+      <div class="match-card final" style="max-width:300px; margin:0 auto;">
+        <span class="match-num" style="color:#ffc20066;">FINAL</span>
+        <div class="team-row">
+          <div class="team-emoji">❓</div>
+          <div class="team-info"><div class="team-nm" style="color:#ffc200;">Ganador S1/S2</div></div>
+        </div>
+        <div class="vs-divider" style="color:#ffc20066;">VS</div>
+        <div class="team-row">
+          <div class="team-emoji">❓</div>
+          <div class="team-info"><div class="team-nm" style="color:#ffc200;">Ganador S3/S4</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPEÓN -->
+    <div class="champion-section">
+      <div class="champ-label">🏆 CAMPEÓN APERTURA 2026</div>
+      <span class="trophy-big">🏆</span>
+      <div class="champ-text">¡A DEFINIRSE!</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

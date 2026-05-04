@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Pack UY - Menú</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #030e0e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Header */
+  .header {
+    width: 100%;
+    max-width: 630px;
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid #00e5ff22;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  }
+  .header-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #00e5ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #00e5ffaa;
+    text-align: center;
+  }
+  .header-flag { text-align: center; font-size: 22px; margin-top: 4px; }
+
+  /* Menu list */
+  .menu {
+    width: 100%;
+    max-width: 630px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #00e5ff15;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .menu-item:hover, .menu-item:active {
+    background: #00e5ff0a;
+  }
+
+  .menu-icon {
+    font-size: 26px;
+    width: 40px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .menu-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #c8f0ff;
+    flex: 1;
+  }
+
+  .menu-arrow {
+    color: #00e5ff88;
+    font-size: 20px;
+  }
+
+  .menu-item.locked .menu-label {
+    color: #607070;
+  }
+  .menu-item.locked .menu-icon {
+    opacity: 0.4;
+  }
+  .lock-badge {
+    background: #00e5ff18;
+    border: 1px solid #00e5ff33;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    color: #00e5ff88;
+    letter-spacing: 1px;
+  }
+
+  /* Modal suscriptores */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000000cc;
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #041818;
+    border: 1px solid #00e5ff44;
+    border-radius: 14px;
+    padding: 32px 28px;
+    width: 320px;
+    text-align: center;
+    position: relative;
+  }
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  }
+  .modal-icon { font-size: 40px; margin-bottom: 16px; }
+  .modal-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ffaa;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .modal-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    color: #8ab0b8;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .modal-btn {
+    background: linear-gradient(135deg, #00e5ff22, #00e5ff11);
+    border: 1px solid #00e5ff55;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    color: #00e5ff;
+    cursor: pointer;
+    letter-spacing: 1px;
+    width: 100%;
+  }
+  .modal-btn:hover { background: #00e5ff22; }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-brand">PREMIUM PACK UY</div>
+    <div class="header-flag">🇺🇾</div>
+  </div>
+
+  <!-- Menu -->
+  <nav class="menu">
+
+    <!-- Inicio -->
+    <a href="index.html" class="menu-item">
+      <span class="menu-icon">🏠</span>
+      <span class="menu-label">Inicio</span>
+    </a>
+
+    <!-- Todos los deportes - suscriptores -->
+    <div class="menu-item locked" onclick="showModal()">
+      <span class="menu-icon">⚽</span>
+      <span class="menu-label">Todos los deportes</span>
+      <span class="lock-badge">🔒 SUSCRIPTORES</span>
+      <span class="menu-arrow">›</span>
+    </div>
+
+    <!-- TV en vivo - suscriptores -->
+    <div class="menu-item locked" onclick="showModal()">
+      <span class="menu-icon">📺</span>
+      <span class="menu-label">TV en vivo</span>
+      <span class="lock-badge">🔒 SUSCRIPTORES</span>
+    </div>
+
+    <!-- Agenda - suscriptores -->
+    <div class="menu-item locked" onclick="showModal()">
+      <span class="menu-icon">📅</span>
+      <span class="menu-label">Agenda</span>
+      <span class="lock-badge">🔒 SUSCRIPTORES</span>
+    </div>
+
+    <!-- Fútbol Argentino -->
+    <a href="argentina.html" class="menu-item">
+      <span class="menu-icon">🇦🇷</span>
+      <span class="menu-label">Fútbol Argentino</span>
+      <span class="menu-arrow">›</span>
+    </a>
+
+    <!-- News - libre -->
+    <a href="news.html" class="menu-item">
+      <span class="menu-icon">📰</span>
+      <span class="menu-label">News</span>
+      <span class="menu-arrow">›</span>
+    </a>
+
+  </nav>
+
+  <!-- Modal suscriptores -->
+  <div class="modal-overlay" id="modal" onclick="hideModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-icon">🔒</div>
+      <div class="modal-title">SOLO SUSCRIPTORES</div>
+      <p class="modal-text">
+        Este contenido es exclusivo para suscriptores de<br>
+        <strong style="color:#00e5ff">Premium Pack UY</strong>.<br><br>
+        Realizá tu colaboración y recibí tu código de acceso.
+      </p>
+      <button class="modal-btn" onclick="hideModal()">CERRAR</button>
+    </div>
+  </div>
+
+<script>
+  function showModal() { document.getElementById('modal').classList.add('active'); }
+  function hideModal() { document.getElementById('modal').classList.remove('active'); }
+</script>
+</body>
+</html>
