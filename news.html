@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Pack UY - News</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #030e0e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Header */
+  .header {
+    width: 100%;
+    max-width: 630px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #00e5ff22;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  }
+  .back-btn {
+    font-size: 22px;
+    color: #00e5ff;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 4px 8px;
+  }
+  .header-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #00e5ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #00e5ffaa;
+    flex: 1;
+    text-align: center;
+  }
+  .header-icon { font-size: 20px; }
+
+  /* Section title */
+  .section-title {
+    width: 100%;
+    max-width: 630px;
+    padding: 24px 24px 16px;
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ffaa;
+    letter-spacing: 2px;
+  }
+
+  /* News list */
+  .news-list {
+    width: 100%;
+    max-width: 630px;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 30px;
+  }
+
+  .news-item {
+    display: flex;
+    gap: 14px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #00e5ff15;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-items: flex-start;
+  }
+  .news-item:hover, .news-item:active {
+    background: #00e5ff08;
+  }
+
+  .news-text { flex: 1; }
+
+  .news-source {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .source-badge {
+    background: #00e5ff18;
+    border: 1px solid #00e5ff33;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    color: #00e5ff;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .news-time {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    color: #506870;
+  }
+
+  .news-headline {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #c8f0ff;
+    line-height: 1.45;
+  }
+
+  .news-img {
+    width: 90px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #00e5ff22;
+    flex-shrink: 0;
+    background: #0a2020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+
+  /* Placeholder img boxes */
+  .img-placeholder {
+    width: 90px;
+    height: 80px;
+    border-radius: 6px;
+    border: 1px solid #00e5ff22;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #0a2020, #041414);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <a href="menu.html" class="back-btn">←</a>
+    <div class="header-title">PREMIUM PACK UY</div>
+    <span class="header-icon">🇺🇾</span>
+  </div>
+
+  <!-- Section title -->
+  <div class="section-title">📰 Noticias relacionadas</div>
+
+  <!-- News -->
+  <div class="news-list">
+
+    <div class="news-item">
+      <div class="news-text">
+        <div class="news-source">
+          <span class="source-badge">PREMIUM PACK UY</span>
+          <span class="news-time">Hace 12 horas</span>
+        </div>
+        <p class="news-headline">Casemiro y por qué el Manchester United le despedirá como una leyenda: "Pensé que yo era bueno..."</p>
+      </div>
+      <div class="img-placeholder">⚽</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-text">
+        <div class="news-source">
+          <span class="source-badge">PREMIUM PACK UY</span>
+          <span class="news-time">Hace 13 horas</span>
+        </div>
+        <p class="news-headline">¿Quién es Mykhaylo Mudryk y cómo juega? La perla del Chelsea que ha sido suspendido 4 años por dopaje</p>
+      </div>
+      <div class="img-placeholder">🏃</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-text">
+        <div class="news-source">
+          <span class="source-badge">PREMIUM PACK UY</span>
+          <span class="news-time">Hace 13 horas</span>
+        </div>
+        <p class="news-headline">Mykhailo Mudryk, estrella del Chelsea, sancionado por positivo en meldonío: qué es esta sustancia...</p>
+      </div>
+      <div class="img-placeholder">🧪</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-text">
+        <div class="news-source">
+          <span class="source-badge">PREMIUM PACK UY</span>
+          <span class="news-time">Hace 14 horas</span>
+        </div>
+        <p class="news-headline">«¡No hay que pensárselo dos veces!»: instan al Manchester United a fichar a Enzo Fernández...</p>
+      </div>
+      <div class="img-placeholder">🌟</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-text">
+        <div class="news-source">
+          <span class="source-badge">PREMIUM PACK UY</span>
+          <span class="news-time">Hace 15 horas</span>
+        </div>
+        <p class="news-headline">La UEFA confirma las fechas y sedes de la Champions League 2025-2026</p>
+      </div>
+      <div class="img-placeholder">🏆</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-text">
+        <div class="news-source">
+          <span class="source-badge">PREMIUM PACK UY</span>
+          <span class="news-time">Hace 16 horas</span>
+        </div>
+        <p class="news-headline">Real Madrid prepara una oferta millonaria para reforzar el mediocampo en el mercado de verano</p>
+      </div>
+      <div class="img-placeholder">👑</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-text">
+        <div class="news-source">
+          <span class="source-badge">PREMIUM PACK UY</span>
+          <span class="news-time">Hace 18 horas</span>
+        </div>
+        <p class="news-headline">Uruguay Sub-20 clasifica al Mundial: el orgullo de la Celeste sigue creciendo</p>
+      </div>
+      <div class="img-placeholder">🇺🇾</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

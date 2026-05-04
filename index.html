@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Pack UY</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+
+  .card {
+    width: 630px;
+    background: linear-gradient(180deg, #071a1a 0%, #041212 40%, #030e0e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 50px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Top cyan border line */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+  }
+
+  /* Corner brackets */
+  .corner { position: absolute; width: 28px; height: 28px; }
+  .corner-tl { top: 14px; left: 14px; border-top: 2px solid #00e5ff; border-left: 2px solid #00e5ff; }
+  .corner-tr { top: 14px; right: 14px; border-top: 2px solid #00e5ff; border-right: 2px solid #00e5ff; }
+  .corner-bl { bottom: 14px; left: 14px; border-bottom: 2px solid #00e5ff; border-left: 2px solid #00e5ff; }
+  .corner-br { bottom: 14px; right: 14px; border-bottom: 2px solid #00e5ff; border-right: 2px solid #00e5ff; }
+
+  /* ====== WELCOME SECTION WITH LOGO BG ====== */
+  .welcome-section {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 20px;
+  }
+  .welcome-section .bg-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 380px;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .welcome-section .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 25%, #071a1acc 70%, #071a1a 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .welcome-section .inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ====== PAGE 1 ====== */
+  .title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 50px;
+    font-weight: 700;
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ff, 0 0 30px #00e5ffaa, 0 0 60px #00e5ff44;
+    line-height: 1.15;
+    margin-top: 16px;
+    margin-bottom: 36px;
+  }
+
+  .body-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: #b0dde4;
+    line-height: 1.75;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00e5ff44, transparent);
+    margin: 30px 0;
+  }
+
+  /* Important box */
+  .important-box {
+    background: #041818;
+    border: 1px solid #00e5ff33;
+    border-radius: 10px;
+    padding: 20px 22px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+  .pin { font-size: 28px; display: block; margin-bottom: 10px; }
+  .important-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 21px;
+    font-style: italic;
+    color: #7acfdb;
+    line-height: 1.75;
+  }
+
+  /* ====== PAGE 2 ====== */
+  /* Section box */
+  .section-box {
+    background: #041818;
+    border: 1px solid #00e5ff33;
+    border-radius: 10px;
+    padding: 22px 22px 20px;
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ffaa;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .collab-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #c8e8ee;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .collab-text .green {
+    color: #00e87a;
+    font-weight: 700;
+  }
+
+  /* Account box */
+  .account-box {
+    background: #071f1f;
+    border: 1px solid #00e5ff44;
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-family: 'Orbitron', monospace;
+    font-size: 17px;
+    color: #00e5ff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #00e5ff88;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Warn row */
+  .warn-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .warn-icon { font-size: 22px; }
+  .warn-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 21px;
+    color: #c8e8ee;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .warn-text .email {
+    color: #ffc200;
+    font-weight: 700;
+    text-decoration: underline;
+    display: block;
+    font-size: 19px;
+    word-break: break-all;
+  }
+
+  /* 30 días badge */
+  .days-badge {
+    background: #041818;
+    border: 1px solid #00e5ff33;
+    border-radius: 10px;
+    padding: 18px 16px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .days-badge p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    color: #c8e8ee;
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+  .days-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 36px;
+    font-weight: 900;
+    color: #00e5ff;
+    text-shadow: 0 0 18px #00e5ff, 0 0 40px #00e5ff66;
+    letter-spacing: 3px;
+  }
+
+  /* Validity warning */
+  .validity-box {
+    background: #130c00;
+    border: 1px solid #ffc20044;
+    border-radius: 10px;
+    padding: 18px 20px;
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .validity-box .warn-text {
+    color: #f0d080;
+    font-size: 21px;
+  }
+  .validity-box .warn-text strong {
+    color: #ffc200;
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 30px;
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    color: #00e5ff55;
+    letter-spacing: 4px;
+  }
+  .footer-flag { font-size: 22px; margin-top: 6px; display: block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <!-- Corners -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- ===== PÁGINA 1 - BIENVENIDA CON LOGO DE FONDO ===== -->
+  <div class="welcome-section">
+    <!-- Logo watermark -->
+    <svg class="bg-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="wg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffe066"/>
+          <stop offset="100%" stop-color="#b8860b"/>
+        </linearGradient>
+        <radialGradient id="ballW" cx="35%" cy="30%" r="60%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#00acc1"/>
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="195" fill="none" stroke="#00e5ff" stroke-width="3"/>
+      <circle cx="200" cy="200" r="185" fill="none" stroke="#00e5ff" stroke-width="1" stroke-dasharray="4 12"/>
+      <path d="M200,55 L330,95 L330,195 Q330,290 200,345 Q70,290 70,195 L70,95 Z" fill="#0a2040" stroke="url(#wg)" stroke-width="4"/>
+      <path d="M200,68 L318,104 L318,193 Q318,279 200,330 Q82,279 82,193 L82,104 Z" fill="none" stroke="#00e5ff" stroke-width="2"/>
+      <circle cx="200" cy="148" r="48" fill="url(#ballW)"/>
+      <polygon points="200,128 212,137 208,151 192,151 188,137" fill="#111" opacity="0.85"/>
+      <polygon points="200,128 212,137 225,130 225,115 213,108" fill="#111" opacity="0.75"/>
+      <polygon points="200,128 188,137 175,130 175,115 187,108" fill="#111" opacity="0.75"/>
+      <polygon points="208,151 192,151 184,162 191,172 209,172 216,162" fill="#111" opacity="0.75"/>
+      <text x="200" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="900" letter-spacing="5" fill="#ffc200">PREMIUM</text>
+      <text x="200" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="900" letter-spacing="8" fill="#00e5ff">PACK</text>
+      <path d="M88,285 L312,285 L305,302 L312,318 L88,318 L95,302 Z" fill="#ffc200"/>
+      <text x="200" y="308" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="900" letter-spacing="8" fill="#0a1628">URUGUAY</text>
+    </svg>
+    <div class="vignette"></div>
+    <div class="inner">
+      <div class="title">¡Bienvenido a<br>Premiumpackuy<br>Uruguay!</div>
+      <p class="body-text">
+        Este sitio funciona gracias al aporte de<br>
+        los usuarios que colaboran para<br>
+        mantenerlo online y accesible.
+      </p>
+      <p class="body-text">
+        Si querés apoyar el proyecto, podés<br>
+        realizar una pequeña colaboración<br>
+        voluntaria. Como agradecimiento, vas a<br>
+        recibir un código que habilita el acceso<br>
+        completo al sitio.
+      </p>
+    </div>
+  </div>
+
+  <!-- Important box -->
+  <div class="important-box">
+    <span class="pin">📌</span>
+    <p class="important-text">
+      Importante: no se trata de una suscripción mensual, sino de un acceso temporal al sitio como agradecimiento por tu colaboración. No hay renovaciones automáticas ni cobros periódicos.
+    </p>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== PÁGINA 2 ===== -->
+  <!-- Cómo colaborar -->
+  <div class="section-box">
+    <div class="section-title">💸 ¿Cómo colaborar?</div>
+
+    <p class="collab-text">
+      Podés hacer una transferencia de
+      <span class="green">$500 pesos uruguayos</span>
+      a la cuenta de Mercado Pago:
+    </p>
+
+    <div class="account-box">
+      📲 &nbsp;1002989644809
+    </div>
+
+    <div class="warn-row">
+      <span class="warn-icon">⚠️</span>
+      <p class="warn-text">
+        Luego, enviá tu comprobante a<br>
+        <span class="email">Premiumpackuy@outlook.com</span>
+        y vas a recibir un código de agradecimiento cuanto antes.
+      </p>
+    </div>
+  </div>
+
+  <!-- 30 días -->
+  <div class="days-badge">
+    <p>Ese código habilita el acceso completo durante</p>
+    <span class="days-num">30 DÍAS</span>
+  </div>
+
+  <!-- Validez 1 hora -->
+  <div class="validity-box">
+    <span class="warn-icon">⚠️</span>
+    <p class="warn-text">
+      <strong>⏱ VALIDEZ: 1 HORA</strong>
+      El código tiene una validez de 1 hora desde que se envía. Si no lo usás dentro de ese tiempo, podés solicitar uno nuevo con otra colaboración.
+    </p>
+  </div>
+
+  <!-- Código de acceso -->
+  <div style="
+    width: 100%;
+    background: linear-gradient(135deg, #041818, #030e0e);
+    border: 1px solid #00e5ff44;
+    border-radius: 12px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+  ">
+    <p style="font-family:'Rajdhani',sans-serif; font-size:20px; color:#00e5ff; line-height:1.7; margin-bottom:14px;">
+      Ese código habilita el acceso completo durante <strong style="font-family:'Orbitron',monospace;">30 días.</strong>
+    </p>
+    <p style="font-family:'Rajdhani',sans-serif; font-size:17px; color:#ffc200; line-height:1.7; margin-bottom:20px;">
+      ⚠️ El código tiene una validez de 1 hora desde que se envía. Si no lo usás dentro de ese tiempo, podés solicitar uno nuevo con otra colaboración.
+    </p>
+
+    <!-- Input código -->
+    <div style="
+      background: #020c0c;
+      border: 2px solid #00e5ff55;
+      border-radius: 10px;
+      padding: 20px 18px;
+      margin-top: 10px;
+    ">
+      <p style="font-family:'Orbitron',monospace; font-size:16px; color:#00e5ff; text-shadow:0 0 12px #00e5ffaa; margin-bottom:16px; letter-spacing:1px;">
+        🔐 Ingresá tu código
+      </p>
+      <input type="text" id="codigoInput" placeholder="Pega el código aquí" style="
+        width: 100%;
+        background: #041a1a;
+        border: 1.5px solid #00e5ff55;
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 18px;
+        color: #00e5ff;
+        outline: none;
+        margin-bottom: 12px;
+        text-align: center;
+      "/>
+      <button onclick="verificarCodigo()" style="
+        width: 100%;
+        background: linear-gradient(135deg, #00e5ff, #00bcd4);
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-family: 'Orbitron', monospace;
+        font-size: 16px;
+        font-weight: 700;
+        color: #020c0c;
+        cursor: pointer;
+        letter-spacing: 2px;
+        box-shadow: 0 0 20px #00e5ff55;
+      ">Ingresar</button>
+      <p id="codigoMsg" style="
+        font-family:'Rajdhani',sans-serif;
+        font-size:15px;
+        color:#ff4444;
+        margin-top:10px;
+        display:none;
+      ">❌ Código incorrecto. Verificá y volvé a intentar.</p>
+    </div>
+  </div>
+
+  <!-- Disclaimer legal -->
+  <div style="
+    width: 100%;
+    padding: 16px 10px;
+    text-align: center;
+  ">
+    <p style="
+      font-family:'Rajdhani',sans-serif;
+      font-size:13px;
+      color:#2a4a4a;
+      line-height:1.8;
+    ">
+      Este sitio no aloja ni transmite contenido propio. Todos los enlaces compartidos son públicos y externos.<br>
+      Premium Pack UY no se responsabiliza por el contenido transmitido por terceros.<br>
+      El acceso al sitio es una forma de colaboración voluntaria para el mantenimiento del proyecto.
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p class="footer-brand">PREMIUMPACKUY · URUGUAY</p>
+    <span class="footer-flag">🇺🇾</span>
+    <a href="menu.html" style="
+      display: block;
+      margin-top: 22px;
+      background: linear-gradient(135deg, #00e5ff22, #00e5ff11);
+      border: 1px solid #00e5ff55;
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #00e5ff;
+      text-decoration: none;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00e5ffaa;
+      text-align: center;
+    ">⚽ VER CONTENIDO →</a>
+  </div>
+
+<script>
+  function verificarCodigo() {
+    const codigo = document.getElementById('codigoInput').value.trim();
+    const msg = document.getElementById('codigoMsg');
+    if (codigo.length > 4) {
+      window.location.href = 'menu.html';
+    } else {
+      msg.style.display = 'block';
+    }
+  }
+</script>
+
+</div>
+</body>
+</html>
